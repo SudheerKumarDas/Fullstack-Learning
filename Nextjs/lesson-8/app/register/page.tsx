@@ -5,11 +5,17 @@ const Register = () => {
     const[name,setName] = useState("");
     const[email,setEmail] = useState("");
     const[password,setPassword] = useState("");
+    const [error,setError] = useState("");
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if(!email.includes("@")){
+            setError("Please Enter a valid Email");
+            return;
+        }
         console.log(name,email,password);
     }
+    
   return (
     <div className="min-h-screen flex justify-center items-center">
         <form onSubmit={handleSubmit}>
@@ -31,6 +37,10 @@ const Register = () => {
                 onChange={(e)=>setEmail(e.target.value)}
                 className="border p-2 m-2"
             />
+
+            { error && 
+                <h1>{error}</h1>
+            }
             <br />
 
             <input 
