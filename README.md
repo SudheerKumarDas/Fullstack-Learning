@@ -1,2 +1,2 @@
 # Fullstack-Learning
-My 6-month fullstack web development journey
+My fullstack web development journey
