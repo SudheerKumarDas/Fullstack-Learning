@@ -97,62 +97,62 @@
 // userWithArrowFnInsideRegFn.greet();
 
 // this inside constructor
-function User (name, age){
-    this.name = name;
-    this.age = age;
-}
+// function User (name, age){
+//     this.name = name;
+//     this.age = age;
+// }
 
-const user1 = new User("Sudheer",25);
-const user2 = new User("Alex",26);
+// const user1 = new User("Sudheer",25);
+// const user2 = new User("Alex",26);
 
-console.log(user1.name);
-console.log(user2.name);
+// console.log(user1.name);
+// console.log(user2.name);
 
 
-// this inside class
-class Person {
-    constructor(name,age){
-        this.name = name;
-        this.age = age;
-    }
-    introduce(){
-        console.log(`Hi, I am ${this.name}.`);
-        console.log(`I am ${this.age} years old.`)
-    }
-}
-const person1 = new Person("Sudheer",25);
-person1.introduce();
+// // this inside class
+// class Person {
+//     constructor(name,age){
+//         this.name = name;
+//         this.age = age;
+//     }
+//     introduce(){
+//         console.log(`Hi, I am ${this.name}.`);
+//         console.log(`I am ${this.age} years old.`)
+//     }
+// }
+// const person1 = new Person("Sudheer",25);
+// person1.introduce();
 
-// let us take another example 
-class BankAccount {
-    constructor(owner,balance){
-        this.owner = owner;
-        this.balance = balance;
-    }
+// // let us take another example 
+// class BankAccount {
+//     constructor(owner,balance){
+//         this.owner = owner;
+//         this.balance = balance;
+//     }
 
-    deposit(amount){
-        this.balance += amount;
-        console.log(`After deposit of ${amount}, new balance is ${this.balance}`);
-    }
+//     deposit(amount){
+//         this.balance += amount;
+//         console.log(`After deposit of ${amount}, new balance is ${this.balance}`);
+//     }
 
-    withdraw(amount){
-        if(this.balance<amount){
-            return console.log("Insufficient balance");
-        }
-        this.balance -= amount;
-        console.log(`After withdrawing ${amount}, new balance is ${this.balance}`);
-    }
+//     withdraw(amount){
+//         if(this.balance<amount){
+//             return console.log("Insufficient balance");
+//         }
+//         this.balance -= amount;
+//         console.log(`After withdrawing ${amount}, new balance is ${this.balance}`);
+//     }
 
-    getBalance(){
-        console.log(`Your current balance is ${this.balance}`);
-    }
-}
+//     getBalance(){
+//         console.log(`Your current balance is ${this.balance}`);
+//     }
+// }
 
-const account1 = new BankAccount("Samrat",20000);
+// const account1 = new BankAccount("Samrat",20000);
 
-account1.deposit(10000);
-account1.withdraw(50000);
-account1.getBalance();
+// account1.deposit(10000);
+// account1.withdraw(50000);
+// account1.getBalance();
 
 
 // The call() method invokes a function immediately and lets you specify its this value.
@@ -186,16 +186,157 @@ account1.getBalance();
 
 // bind() - It returns a new function with this permanently bound to the provided object.
 
-const user = {
-    name: "Sudheer",
+// const user = {
+//     name: "Sudheer"
+// }
 
-    greet(){
-    console.log(this.name);
-}
-}
+// function greet(){
+//     console.log(this.name);
+// }
 
-
-
-const greetUser = user.greet(); 
+// // const greetUser = user.greet(); this returns user.greet() is not a
 // const greetUser = greet.bind(user);
-greetUser();
+// greetUser();
+
+
+// const user = {
+//     name: "Sudheer",
+
+//     greet(){
+//         console.log(this.name);
+//     }
+// }
+
+// // const getUser = user.greet; gives undefined, we have to bind user.greet to user or wrap to the arrow fn
+
+// // const getUser = user.greet.bind(user);
+
+// const getUser = () => user.greet();
+
+// getUser();
+
+
+// const user = {
+//     name: "Sudheeer",
+
+//     greet(){
+//         // inside timeout there is normal fn , so cannot inherit this from greet, use arrow fn for this
+//         // setTimeout(function(){
+//         //     console.log(this.name);
+//         // },1000)
+
+//         setTimeout(()=>{
+//             console.log(this.name);
+//         },1000)
+//     }
+// }
+
+// user.greet();
+
+// Challenge 1: Create a User class
+
+// Requirements:
+// - Create a User class.
+// - Constructor accepts name and email.
+// - Add a login() method.
+// - Use this to access the user's name and email.
+// Expected output:
+// Sudheer has logged in.
+// Email: sudheer@example.com
+
+class User {
+    constructor(name,email){
+        this.name = name;
+        this.email = email;
+    }
+
+    login(){
+        console.log(`${this.name} has logged in.`);
+        console.log(`Email: ${this.email}`);
+    }
+}
+
+const user1 = new User("Sudheer","sudheer@gmail.com");
+
+user1.login();
+
+
+// Challenge 2: Create a BankAccount class
+
+// Requirements:
+// - Constructor accepts accountHolder and balance.
+// - Create a deposit() method.
+// - Create a withdraw() method.
+// - Create a checkBalance() method.
+// - Use this to access and update properties.
+
+class BankAccount{
+    constructor(accountHolder,balance){
+        this.accountHolder = accountHolder;
+        this.balance = balance;
+    }
+    deposit(amount){
+        this.balance += amount;
+    }
+
+    withdraw(amount){
+        if(this.balance<amount){
+            return console.log(`Insufficient balance`);
+        }
+        this.balance -= amount;
+    }
+
+    checkBalance(){
+        console.log(this.balance);
+    }
+}
+
+const account1 = new BankAccount("Sudheer",2000);
+account1.deposit(5000);
+account1.withdraw(1000);
+account1.checkBalance();
+
+
+// Challenge 3: Fix the following code
+// const person = {
+//     name: "Sudheer",
+
+//     greet: function () {
+//         setTimeout(function () {
+//             console.log(this.name);
+//         }, 1000);
+//     }
+// };
+
+// person.greet();
+
+
+// Make it print:
+// Sudheer
+
+
+// using arrow functions
+// const person = {
+//     name: "Sudheer",
+
+//     greet: function(){
+//         setTimeout(()=>{
+//             console.log(this.name);
+//         },1000);
+//     }
+// };
+// person.greet();
+
+// using bind()
+const person = {
+    name: "Sudheer"
+};
+
+function greet() {
+        setTimeout(function () {
+            console.log(this.name);
+        }.bind(this), 1000);
+    }
+
+const person1 = greet.bind(person);
+person1();
