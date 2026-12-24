@@ -194,52 +194,136 @@ bankAccount.checkBalance();
 // - Below 60: F
 // Print each student's name and grade.
 
+// const student1 = {
+//   name: "sam",
+//   marks: 50,
+//   getGrade() {
+//     if (this.marks < 0 || this.marks > 100) {
+//       console.log(`Invalid Marks`);
+//     }
+//     if(this.marks >= 90) return "A";
+//     if(this.marks >= 80) return "B";
+//     if(this.marks >= 70) return "C";
+//     if(this.marks >= 60) return "D";
+//     return "F"
+//   },
+// };
+
+// const student2 = {
+//   name: "sid",
+//   marks: 90,
+//   getGrade() {
+//     if (this.marks < 0 || this.marks > 100) {
+//       console.log(`Invalid Marks`);
+//     }
+//     if(this.marks >= 90) return "A";
+//     if(this.marks >= 80) return "B";
+//     if(this.marks >= 70) return "C";
+//     if(this.marks >= 60) return "D";
+//     return "F"
+//   },
+// };
+
+// const student3 = {
+//   name: "sudheer",
+//   marks: 10,
+//   getGrade() {
+//     if (this.marks < 0 || this.marks > 100) {
+//       console.log(`Invalid Marks`);
+//     }
+//     if(this.marks >= 90) return "A";
+//     if(this.marks >= 80) return "B";
+//     if(this.marks >= 70) return "C";
+//     if(this.marks >= 60) return "D";
+//     return "F"
+//   },
+// };
+
+// console.log(`${student1.name}: ${student1.getGrade()}`);
+// console.log(`${student2.name}: ${student2.getGrade()}`);
+// console.log(`${student3.name}: ${student3.getGrade()}`);
+
+// Name: Sam
+// Marks: 95
+// Grade: A
+// Status: Passed
 const student1 = {
-  name: "sam",
-  marks: 50,
+  name: "Sam",
+  marks: 95,
   getGrade() {
-    if (this.marks < 0 || this.marks > 100) {
+    if (!Number.isFinite(this.marks) || this.marks < 0 || this.marks > 100) {
       console.log(`Invalid Marks`);
     }
-    if(this.marks >= 90) return "A";
-    if(this.marks >= 80) return "B";
-    if(this.marks >= 70) return "C";
-    if(this.marks >= 60) return "D";
-    return "F"
+    if (this.marks >= 90) return "A";
+    if (this.marks >= 80) return "B";
+    if (this.marks >= 70) return "C";
+    if (this.marks >= 60) return "D";
+    return "F";
+  },
+  hasPassed() {
+    if (this.marks >= 60) return true;
+    return false;
+  },
+  getDetails() {
+    console.log(`Name: ${this.name}`);
+    console.log(`Marks: ${this.marks}`);
+    console.log(`Grade: ${this.getGrade()}`);
+    console.log(`status: ${this.hasPassed() ? "Passed" : "Failed"}`);
   },
 };
+
+student1.getDetails();
 
 const student2 = {
-  name: "sid",
-  marks: 90,
+  name: "Alex",
+  marks: 72,
   getGrade() {
-    if (this.marks < 0 || this.marks > 100) {
+    if (!Number.isFinite(this.marks) || this.marks < 0 || this.marks > 100) {
       console.log(`Invalid Marks`);
     }
-    if(this.marks >= 90) return "A";
-    if(this.marks >= 80) return "B";
-    if(this.marks >= 70) return "C";
-    if(this.marks >= 60) return "D";
-    return "F"
+    if (this.marks >= 90) return "A";
+    if (this.marks >= 80) return "B";
+    if (this.marks >= 70) return "C";
+    if (this.marks >= 60) return "D";
+    return "F";
+  },
+  hasPassed() {
+    if (this.marks >= 60) return true;
+    return false;
+  },
+  getDetails() {
+    console.log(`Name: ${this.name}`);
+    console.log(`Marks: ${this.marks}`);
+    console.log(`Grade: ${this.getGrade()}`);
+    console.log(`status: ${this.hasPassed() ? "Passed" : "Failed"}`);
   },
 };
+
+student2.getDetails();
 
 const student3 = {
-  name: "sudheer",
-  marks: 10,
+  name: "John",
+  marks: 45,
   getGrade() {
-    if (this.marks < 0 || this.marks > 100) {
+    if (!Number.isFinite(this.marks) || this.marks < 0 || this.marks > 100) {
       console.log(`Invalid Marks`);
     }
-    if(this.marks >= 90) return "A";
-    if(this.marks >= 80) return "B";
-    if(this.marks >= 70) return "C";
-    if(this.marks >= 60) return "D";
-    return "F"
+    if (this.marks >= 90) return "A";
+    if (this.marks >= 80) return "B";
+    if (this.marks >= 70) return "C";
+    if (this.marks >= 60) return "D";
+    return "F";
+  },
+  hasPassed() {
+    if (this.marks >= 60) return true;
+    return false;
+  },
+  getDetails() {
+    console.log(`Name: ${this.name}`);
+    console.log(`Marks: ${this.marks}`);
+    console.log(`Grade: ${this.getGrade()}`);
+    console.log(`status: ${this.hasPassed() ? "Passed" : "Failed"}`);
   },
 };
 
-console.log(`${student1.name}: ${student1.getGrade()}`);
-console.log(`${student2.name}: ${student2.getGrade()}`);
-console.log(`${student3.name}: ${student3.getGrade()}`);
-
+student3.getDetails();
