@@ -30,3 +30,21 @@ function User(name,email){
 
 const newUser = new User("Samrat","samratsudheerdas@gmail.com");
 newUser.userInfo();
+
+// class syntax
+class People{
+    constructor(name,age,passion){
+        this.name = name;
+        this.age = age;
+        this.passion = passion;
+    }
+    introduceSelf(){
+        console.log(`This is ${this.name}. I am ${this.age} years old. My passion is ${this.passion}.`);
+    }
+}
+
+const people1 = new People("Sudheer",25,"Cooking");
+const people2 = new People("Shishir",24,"Fighting");
+
+people1.introduceSelf();
+people2.introduceSelf();
